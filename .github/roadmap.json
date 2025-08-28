@@ -1,0 +1,108 @@
+[
+  {
+    "title": "Week 01 – Setup & Git Basics (Due: 2025-09-05)",
+    "labels": ["Roadmap","Week1"],
+    "due": "2025-09-05",
+    "task": "Fork this roadmap, create a Project (Beta) board (Board view), and add folders labs/ and projects/.",
+    "deliverables": ["Repo forked", "Project board created", "labs/ and projects/ present"]
+  },
+  {
+    "title": "Week 02 – HTML + CSS Landing Page (Due: 2025-09-12)",
+    "labels": ["Roadmap","Week2","Frontend"],
+    "due": "2025-09-12",
+    "task": "Build a responsive, accessible landing page with semantic HTML + CSS.",
+    "deliverables": ["Code in labs/lab02 or linked repo", "Reflection in lab README"]
+  },
+  {
+    "title": "Week 03 – JavaScript Foundations (Due: 2025-09-19)",
+    "labels": ["Roadmap","Week3","Frontend","JavaScript"],
+    "due": "2025-09-19",
+    "task": "Add interactive behavior using DOM + events. One meaningful feature required.",
+    "deliverables": ["Code in labs/lab03 or linked repo", "Reflection in lab README"]
+  },
+  {
+    "title": "Week 04 – GitHub Pages Deployment (Due: 2025-09-26)",
+    "labels": ["Roadmap","Week4","DevOps","Deployment"],
+    "due": "2025-09-26",
+    "task": "Enable GitHub Pages for your site and verify it is publicly accessible.",
+    "deliverables": ["Public Pages URL", "Reflection in lab README"]
+  },
+  {
+    "title": "Week 05 – Node + Express API (Due: 2025-10-03)",
+    "labels": ["Roadmap","Week5","Backend","API"],
+    "due": "2025-10-03",
+    "task": "Create a minimal REST API (Express) with at least one JSON endpoint.",
+    "deliverables": ["Repo link in projects/project01/README.md", "Reflection written"]
+  },
+  {
+    "title": "Week 06 – Database Integration (Due: 2025-10-10)",
+    "labels": ["Roadmap","Week6","Backend","Database"],
+    "due": "2025-10-10",
+    "task": "Persist data with MongoDB or SQLite; CRUD for one resource.",
+    "deliverables": ["Repo link in projects/project01/README.md (or lab06)", "Reflection written"]
+  },
+  {
+    "title": "Week 07 – API Design & Docs (Due: 2025-10-17)",
+    "labels": ["Roadmap","Week7","Backend","API","Docs"],
+    "due": "2025-10-17",
+    "task": "Define endpoints and write an OpenAPI/Swagger spec.",
+    "deliverables": ["API spec file or URL", "Reflection written"]
+  },
+  {
+    "title": "Week 08 – MVP Checkpoint Demo (Due: 2025-10-24)",
+    "labels": ["Roadmap","Week8","Milestone","Demo"],
+    "due": "2025-10-24",
+    "task": "Record a 3–5 minute demo (Loom/Zoom) showing your MVP progress.",
+    "deliverables": ["Demo link", "Note in capstone/stage03-implementation/README.md"]
+  },
+  {
+    "title": "Week 09 – React Fundamentals (Due: 2025-10-31)",
+    "labels": ["Roadmap","Week9","Frontend","React"],
+    "due": "2025-10-31",
+    "task": "Refactor the frontend into React components; add routing for 2+ pages.",
+    "deliverables": ["Repo link in projects/project02/README.md", "Reflection written"]
+  },
+  {
+    "title": "Week 10 – Tailwind Styling Pass (Due: 2025-11-07)",
+    "labels": ["Roadmap","Week10","Frontend","Styling"],
+    "due": "2025-11-07",
+    "task": "Apply TailwindCSS for a consistent design system and spacing scale.",
+    "deliverables": ["Screenshots or deployed link", "Reflection written"]
+  },
+  {
+    "title": "Week 11 – Testing (Jest) (Due: 2025-11-14)",
+    "labels": ["Roadmap","Week11","Testing"],
+    "due": "2025-11-14",
+    "task": "Add unit tests; target ~60% statements on key modules.",
+    "deliverables": ["Test results screenshot", "Reflection written"]
+  },
+  {
+    "title": "Week 12 – Authentication (JWT/OAuth) (Due: 2025-11-21)",
+    "labels": ["Roadmap","Week12","Backend","Security"],
+    "due": "2025-11-21",
+    "task": "Protect one route; store tokens safely; simple role/session.",
+    "deliverables": ["Repo link in projects/project02 or project03", "Reflection written"]
+  },
+  {
+    "title": "Week 13 – Full-stack Integration (Due: 2025-11-28)",
+    "labels": ["Roadmap","Week13","Integration"],
+    "due": "2025-11-28",
+    "task": "Connect React frontend to your API; handle loading & error states.",
+    "deliverables": ["Deployed link or demo video", "Reflection written"]
+  },
+  {
+    "title": "Week 14 – Polish, Bugs, Docs (Due: 2025-12-05)",
+    "labels": ["Roadmap","Week14","Release","Docs"],
+    "due": "2025-12-05",
+    "task": "Fix priority bugs; finalize README (usage, setup, deploy steps).",
+    "deliverables": ["Updated README links", "Changelog or summary note"]
+  },
+  {
+    "title": "Week 15 – Final Presentation (Due: 2025-12-12)",
+    "labels": ["Roadmap","Week15","Presentation","Milestone"],
+    "due": "2025-12-12",
+    "task": "Prepare slides and a final live demo of your project.",
+    "deliverables": ["Slides PDF link", "Final reflection"]
+  }
+]
+
