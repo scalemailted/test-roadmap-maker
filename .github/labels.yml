@@ -1,0 +1,19 @@
+- name: submission
+  color: fbca04
+  description: Student submission PR
+- name: needs review
+  color: e11d21
+  description: Awaiting instructor review
+- name: approved
+  color: 0e8a16
+  description: Reviewed/complete
+- name: lab
+  color: 1d76db
+  description: Lab work
+- name: project
+  color: 5319e7
+  description: Project work
+- name: capstone
+  color: 6f42c1
+  description: Capstone milestone
+

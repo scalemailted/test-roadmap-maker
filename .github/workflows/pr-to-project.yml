@@ -1,0 +1,73 @@
+name: Track submissions (PRs → Project)
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  classify-and-add:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Classify submission from changed paths
+        id: detect
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo  = context.repo.repo;
+            const number = context.payload.number;
+
+            // Look at changed files (no checkout of fork needed)
+            const files = await github.rest.pulls.listFiles({
+              owner, repo, pull_number: number, per_page: 200
+            });
+
+            const labs = new Set(), projects = new Set(), capstones = new Set();
+
+            for (const f of files.data) {
+              const path = f.filename;
+
+              // labs/lab-01/<username>/...
+              let m = path.match(/^labs\/(lab-[^\/]+)\/([^\/]+)\//);
+              if (m) { labs.add(m[1]); continue; }
+
+              // projects/project-00/<username>/...
+              m = path.match(/^projects\/(project-[^\/]+)\/([^\/]+)\//);
+              if (m) { projects.add(m[1]); continue; }
+
+              // capstone/<team-or-username>/[milestone]/...
+              m = path.match(/^capstone\/([^\/]+)(?:\/([^\/]+))?\//);
+              if (m) {
+                // label capstone and, if present, milestone key
+                if (m[2]) capstones.add(`cap-${m[2]}`);
+                else capstones.add('capstone');
+                continue;
+              }
+            }
+
+            const labels = ['submission','needs review'];
+            labs.forEach(k => labels.push('lab', k));
+            projects.forEach(k => labels.push('project', k));
+            if (capstones.size > 0) labels.push('capstone');
+            capstones.forEach(k => { if (k !== 'capstone') labels.push(k); });
+
+            core.setOutput('labels', Array.from(new Set(labels)).join(','));
+            core.setOutput('has', (labs.size+projects.size+capstones.size) > 0 ? 'yes' : 'no');
+
+      - name: Apply labels
+        if: steps.detect.outputs.has == 'yes'
+        uses: actions-ecosystem/action-add-labels@v1
+        with:
+          labels: ${{ steps.detect.outputs.labels }}
+
+      - name: Add PR to course Project (v2)
+        if: ${{ steps.detect.outputs.has == 'yes' && vars.PROJECT_URL && secrets.ADD_TO_PROJECT_PAT }}
+        uses: actions/add-to-project@v1.0.2
+        with:
+          project-url: ${{ vars.PROJECT_URL }}
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
+
