@@ -1,64 +1,67 @@
 name: Seed Roadmap Issues
-
 on:
-  workflow_dispatch: {}   # manual trigger by students
-
-permissions:
-  contents: read
-  issues: write
+  workflow_dispatch: {}
 
 jobs:
   seed:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+
+      - name: Verify roadmap exists
+        run: test -f .github/roadmap.json || (echo "Missing .github/roadmap.json" && exit 1)
 
       - name: Load roadmap
         id: load
         run: |
-          echo "JSON<<EOF" >> $GITHUB_OUTPUT
-          cat .github/roadmap.json >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
+          echo 'JSON<<EOF' >> "$GITHUB_OUTPUT"
+          cat .github/roadmap.json >> "$GITHUB_OUTPUT"
+          echo 'EOF' >> "$GITHUB_OUTPUT"
 
       - name: Create issues from roadmap.json
         uses: actions/github-script@v7
+        env:
+          ROADMAP_JSON: ${{ steps.load.outputs.JSON }}
         with:
           script: |
-            const items = JSON.parse(process.env.ROADMAP_JSON);
+            const items = JSON.parse(process.env.ROADMAP_JSON || '[]');
             const owner = context.repo.owner;
-            const repo = context.repo.repo;
+            const repo  = context.repo.repo;
 
             for (const it of items) {
-              // idempotent: skip if issue with same title already exists
+              const { title, labels = [], due = '', task = '', deliverables = [] } = it;
+
+              // idempotent: skip if an issue with same title exists
               const existing = await github.rest.search.issuesAndPullRequests({
-                q: `repo:${owner}/${repo} is:issue in:title "${it.title}"`
+                q: `repo:${owner}/${repo} is:issue in:title "${title}"`
               });
-              if (existing.data.items.length > 0) {
-                core.info(`Skip existing: ${it.title}`);
+              if (existing.data.total_count > 0) {
+                core.info(`Skip existing: ${title}`);
                 continue;
               }
 
+              const bodyLines = [
+                '### 🎯 Task',
+                task,
+                '',
+                '### 📅 Due (display)',
+                String(due),
+                '',
+                '### ✅ Deliverables',
+                ...deliverables.map(d => `- ${d}`),
+                '',
+                '---',
+                `_Labels:_ ${labels.length ? labels.join(', ') : 'none'}`
+              ];
+
               await github.rest.issues.create({
                 owner, repo,
-                title: it.title,
-                labels: it.labels || [],
-                body: `
-### 🎯 Task
-${it.task}
-
-### 📅 Due (display)
-${it.due}
-
-### ✅ Deliverables
-${(it.deliverables || []).map(d => `- ${d}`).join('\n')}
-
----
-_Labels:_ ${((it.labels||[]).join(', ')) || 'none'}
-`.trim()
+                title,
+                labels,
+                body: bodyLines.join('\n')
               });
-              core.info(`Created: ${it.title}`);
+              core.info(`Created: ${title}`);
             }
-          env:
-            ROADMAP_JSON: ${{ steps.load.outputs.JSON }}
-
